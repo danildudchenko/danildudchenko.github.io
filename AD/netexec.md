@@ -1,4 +1,7 @@
-# NetExec - Swiss Army Knife for Network Authentication Testing
+---
+title: "NetExec - Swiss Army Knife for Network Authentication Testing"
+category: "Methodology"
+---
 
 NetExec (`nxc`) is the maintained fork of CrackMapExec. Most people associate it with Active Directory, but it is equally useful on non-AD assessments - any time you hit SMB or WinRM, NetExec belongs in your workflow.
 

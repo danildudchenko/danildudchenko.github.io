@@ -1,0 +1,39 @@
+title: Danylo Dudchenko
+tagline: Offensive Security Writeups
+description: >-
+  Penetration testing writeups and methodology notes by Danylo Dudchenko —
+  OSCP+ certified, focused on Active Directory, Windows/Linux privilege
+  escalation, and web application security.
+author: Danylo Dudchenko
+url: "https://danildudchenko.github.io"
+baseurl: ""
+
+social:
+  github: "https://github.com/danildudchenko"
+  linkedin: "https://www.linkedin.com/in/danylo-dudchenko-621b21397/"
+  x: "https://x.com/dd_pwnd"
+  email: "dd.cybersec@proton.me"
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  syntax_highlighter: rouge
+  input: GFM
+
+# Apply the writeup layout to every page by default; index.md overrides it.
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: writeup
+
+exclude:
+  - owasp
+  - README.md
+  - "**/test.md"
+  - "**/Test.md"
+  - jarvis/images/placeholder.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .gitignore

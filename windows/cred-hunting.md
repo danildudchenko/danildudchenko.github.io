@@ -1,4 +1,7 @@
-# Windows Credential Hunting
+---
+title: "Windows Credential Hunting"
+category: "Methodology"
+---
 
 Source: inspired by [HackerBlueprint](https://www.youtube.com/@HackerBlueprint)
 

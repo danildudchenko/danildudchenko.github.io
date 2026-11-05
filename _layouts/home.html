@@ -1,0 +1,46 @@
+---
+layout: default
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="hero-kicker">OSCP+ · Web &amp; Active Directory Pentesting</p>
+    <h1 class="hero-title">Offensive Security Writeups</h1>
+    <p class="hero-sub">
+      Hands-on penetration testing writeups and methodology notes — full attack chains
+      from initial foothold to Domain Admin, plus the tooling and tradecraft behind them.
+    </p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#writeups">Browse writeups</a>
+      <a class="btn" href="#about">About me</a>
+    </div>
+  </div>
+</section>
+
+<section id="writeups" class="writeups">
+  <div class="wrap">
+    {% for cat in site.data.writeups %}
+      <div class="cat-block" id="{{ cat.slug }}">
+        <h2 class="cat-title"><span class="cat-hash">#</span> {{ cat.name }}</h2>
+        <div class="card-grid">
+          {% for item in cat.items %}
+            <a class="card" href="{{ item.url | relative_url }}">
+              <h3 class="card-title">{{ item.title }}</h3>
+              <p class="card-sum">{{ item.summary }}</p>
+              {% if item.tags %}
+                <div class="card-tags">
+                  {% for t in item.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+                </div>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="about" class="about">
+  <div class="wrap about-wrap">
+    {{ content }}
+  </div>
+</section>

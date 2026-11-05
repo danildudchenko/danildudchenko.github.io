@@ -1,4 +1,7 @@
-# Kerberoasting vs AS-REP Roasting
+---
+title: "Kerberoasting vs AS-REP Roasting"
+category: "Methodology"
+---
 
 Two Active Directory attacks that both produce offline-crackable hashes —
 but with different requirements, different targets, and different

@@ -1,4 +1,7 @@
-# How I Rooted OffSec Nagoya: Password Spraying, Kerberoasting, and a Silver Ticket to SYSTEM
+---
+title: "How I Rooted OffSec Nagoya: Password Spraying, Kerberoasting, and a Silver Ticket to SYSTEM"
+category: "Active Directory"
+---
 
 > A full Active Directory attack chain — from username enumeration and password spraying to Kerberoasting, Silver Ticket forgery, and SYSTEM via SeImpersonatePrivilege.
 

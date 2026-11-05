@@ -1,4 +1,7 @@
-# How I Rooted HTB Sauna: OSINT Username Enumeration, AS-REP Roasting, and DCSync
+---
+title: "How I Rooted HTB Sauna: OSINT Username Enumeration, AS-REP Roasting, and DCSync"
+category: "Active Directory"
+---
 
 > A full Active Directory compromise through employee names scraped from a public website, an account missing Kerberos preauthentication, cached AutoLogon credentials in the registry, and a service account with DCSync rights.
 

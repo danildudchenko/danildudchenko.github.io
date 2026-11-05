@@ -1,4 +1,7 @@
-# How I Rooted HTB Certified: WriteOwner, Shadow Credentials, and ESC9 All the Way to Domain Admin
+---
+title: "How I Rooted HTB Certified: WriteOwner, Shadow Credentials, and ESC9 All the Way to Domain Admin"
+category: "Active Directory"
+---
 
 > A full Active Directory attack chain - from a single low-privilege domain user to Domain Admin through DACL abuse, Shadow Credentials, and an ESC9 certificate template misconfiguration.
 

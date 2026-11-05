@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: writeup
+category: "Web"
 title: "Blind SQL Injection with Conditional Errors (Oracle) — PortSwigger Web Security Academy"
 date: 2026-08-26
 categories: [web-security, sql-injection]

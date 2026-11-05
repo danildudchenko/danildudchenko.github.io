@@ -1,5 +1,6 @@
 ---
-layout: post
+layout: writeup
+category: "Web"
 title: "SQL UNION Attacks - PortSwigger Labs Walkthrough"
 date: 2026-06-30
 categories: [web, sql-injection]

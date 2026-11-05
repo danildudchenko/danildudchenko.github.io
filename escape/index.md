@@ -1,4 +1,7 @@
-# How I Rooted HTB Escape: MSSQL Hash Capture, Credential Hunting, and ESC1 All the Way to Domain Admin
+---
+title: "How I Rooted HTB Escape: MSSQL Hash Capture, Credential Hunting, and ESC1 All the Way to Domain Admin"
+category: "Active Directory"
+---
 
 > A full Active Directory attack chain - from anonymous SMB access to Domain Admin through NTLM hash theft, plaintext credential discovery in SQL Server logs, and an ESC1 certificate template misconfiguration.
 

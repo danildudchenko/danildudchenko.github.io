@@ -1,0 +1,72 @@
+# Homepage writeup index. Add new entries here — the homepage renders them automatically.
+- name: Active Directory
+  slug: active-directory
+  items:
+    - title: Nagoya
+      url: /nagoya/
+      summary: Password spraying, Kerberoasting, Silver Ticket forgery, and SeImpersonate to SYSTEM.
+      tags: [Kerberoasting, Silver Ticket, GodPotato]
+    - title: Certified
+      url: /certified/
+      summary: DACL abuse (WriteOwner), Shadow Credentials, and an ESC9 template misconfig to Domain Admin.
+      tags: [WriteOwner, Shadow Creds, ESC9]
+    - title: Escape
+      url: /escape/
+      summary: MSSQL hash capture, credential hunting, and ADCS ESC1 all the way to Domain Admin.
+      tags: [MSSQL, Responder, ESC1]
+    - title: Sauna
+      url: /sauna/
+      summary: OSINT username enumeration, AS-REP Roasting, and DCSync for full domain compromise.
+      tags: [AS-REP Roast, DCSync, OSINT]
+
+- name: Linux
+  slug: linux
+  items:
+    - title: Jarvis
+      url: /jarvis/
+      summary: UNION SQL injection, command injection, and a SUID systemctl privesc to root.
+      tags: [SQLi, SUID, systemctl]
+    - title: Sybaris
+      url: /sybaris/
+      summary: Unauthenticated Redis, MODULE LOAD RCE, and LD_LIBRARY_PATH hijacking to root.
+      tags: [Redis, RCE, LD_LIBRARY_PATH]
+
+- name: Windows
+  slug: windows
+  items:
+    - title: Medjed
+      url: /medjed/
+      summary: BarracudaDrive CMS admin reset and a Lua Server Page RCE to SYSTEM.
+      tags: [CMS, Lua RCE]
+    - title: Querier
+      url: /querier/
+      summary: Anonymous SMB, MSSQL xp_dirtree hash theft, and GPP credential recovery.
+      tags: [SMB, MSSQL, GPP]
+
+- name: Methodology
+  slug: methodology
+  items:
+    - title: NetExec — Network Authentication Testing
+      url: /AD/netexec.html
+      summary: A practical field guide to NetExec across SMB, WinRM, LDAP, RDP, and MSSQL.
+      tags: [NetExec, Enumeration]
+    - title: Kerberoasting vs AS-REP Roasting
+      url: /AD/kerberoasting-vs-asrep-roasting.html
+      summary: When to use each Kerberos attack, what you need going in, and why it works.
+      tags: [Kerberos, AD]
+    - title: Windows Credential Hunting
+      url: /windows/cred-hunting.html
+      summary: Where credentials hide on Windows hosts and how to pull them during an engagement.
+      tags: [Post-Ex, Creds]
+
+- name: Web
+  slug: web
+  items:
+    - title: SQL UNION Attacks
+      url: /web/sqli/union-attacks.html
+      summary: UNION-based SQL injection — approach, column discovery, and data extraction.
+      tags: [SQLi, UNION, PortSwigger]
+    - title: Blind SQL Injection (Conditional Errors)
+      url: /web/sqli/BlindSQLi.html
+      summary: Oracle fingerprinting and a conditional-error oracle driven with Burp Intruder.
+      tags: [Blind SQLi, Oracle, Burp]
