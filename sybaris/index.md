@@ -1,7 +1,4 @@
----
-title: "How I Rooted OffSec Sybaris: Redis Module RCE and LD_LIBRARY_PATH Hijacking"
-category: "Linux"
----
+# How I Rooted OffSec Sybaris: Redis Module RCE and LD_LIBRARY_PATH Hijacking
 
 > A pure Linux machine compromise through an unauthenticated Redis instance, a custom .so module delivered via anonymous FTP, and a root cron job loading a hijacked shared library from a world-writable directory.
 

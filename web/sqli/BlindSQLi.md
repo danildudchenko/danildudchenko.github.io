@@ -1,11 +1,13 @@
 ---
-layout: writeup
-category: "Web"
+layout: default
 title: "Blind SQL Injection with Conditional Errors (Oracle) — PortSwigger Web Security Academy"
 date: 2026-08-26
 categories: [web-security, sql-injection]
 tags: [sqli, blind-sqli, oracle, burp-suite, portswigger]
 ---
+
+# Blind SQL Injection with Conditional Errors (Oracle) — PortSwigger Web Security Academy
+
 
 ## Overview
 

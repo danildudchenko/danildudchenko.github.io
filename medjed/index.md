@@ -1,7 +1,4 @@
----
-title: "How I Rooted OffSec Medjed: BarracudaDrive CMS Admin Reset and Lua Server Page RCE"
-category: "Windows"
----
+# How I Rooted OffSec Medjed: BarracudaDrive CMS Admin Reset and Lua Server Page RCE
 
 > A pure Windows machine compromise through an exposed CMS admin reset wizard, Lua Server Page code injection, and a netcat upgrade to a fully interactive shell as NT AUTHORITY\SYSTEM.
 

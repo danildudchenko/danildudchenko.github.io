@@ -1,0 +1,81 @@
+/* Writeup and article pages. Loaded after home.css, which defines the colors. */
+.top-line { border-bottom: 1px solid var(--line); }
+.post { padding: 34px 0 72px; }
+.post-wrap { max-width: 900px; }
+.back {
+  display: inline-block; font-family: var(--display); font-weight: 700; font-size: 12.5px;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted);
+}
+.back:hover { color: var(--teal); text-decoration: none; }
+.back-foot { margin-top: 48px; }
+
+.md { margin-top: 22px; font-size: 16.5px; line-height: 1.7; color: var(--text); overflow-wrap: break-word; }
+.md > :first-child { margin-top: 0; }
+.md h1, .md h2, .md h3, .md h4 { font-family: var(--display); color: var(--ink); line-height: 1.2; }
+.md h1 { font-weight: 900; font-size: clamp(27px, 4.6vw, 42px); margin: 0 0 22px; letter-spacing: -0.005em; }
+.md h2 {
+  font-weight: 700; font-size: clamp(21px, 3vw, 26px);
+  margin: 46px 0 16px; padding-top: 22px; border-top: 1px solid var(--line);
+}
+.md h2::before {
+  content: ""; display: inline-block; width: 16px; height: 5px;
+  background: var(--teal); margin-right: 10px; vertical-align: middle;
+}
+.md h3 { font-weight: 700; font-size: 19px; margin: 32px 0 12px; }
+.md h4 { font-weight: 700; font-size: 16.5px; margin: 26px 0 10px; }
+.md p, .md ul, .md ol, .md blockquote, .md pre, .md table { margin: 0 0 18px; }
+.md ul, .md ol { padding-left: 26px; }
+.md li { margin: 5px 0; }
+.md li > ul, .md li > ol { margin: 5px 0 0; }
+.md strong { color: var(--ink); }
+.md a { color: var(--teal); text-decoration: underline; text-underline-offset: 2px; }
+.md hr { border: 0; border-top: 1px solid var(--line); margin: 34px 0; }
+.md h2 + hr, .md hr + h2 { margin-top: 0; }
+.md hr + h2 { border-top: 0; padding-top: 0; margin-top: 34px; }
+
+.md blockquote {
+  padding: 12px 18px; background: var(--panel);
+  border-left: 3px solid var(--teal); color: #d3cfc6;
+}
+.md blockquote > :last-child { margin-bottom: 0; }
+
+/* Images are shown exactly as captured: no filters, no recoloring. */
+.md img {
+  display: block; max-width: 100%; height: auto; margin: 20px 0;
+  border: 1px solid var(--line); border-radius: 4px;
+}
+
+/* Code */
+.md code {
+  font-family: var(--mono); font-size: 0.88em;
+  background: #151517; border: 1px solid #2a2a2e; border-radius: 3px;
+  padding: 1px 5px; color: #f0e6cf;
+}
+.md pre {
+  background: #0a0a0b; border: 1px solid var(--line); border-radius: 4px;
+  padding: 14px 16px; overflow-x: auto; line-height: 1.5;
+}
+.md pre code {
+  background: none; border: 0; padding: 0; font-size: 13.5px; color: #e6e2d8;
+  overflow-wrap: normal; white-space: pre;
+}
+.md .highlight { margin: 0 0 18px; background: none; }
+.md .highlight pre { margin: 0; }
+.md .highlight .c, .md .highlight .c1, .md .highlight .cm, .md .highlight .cp, .md .highlight .cs { color: #807c73; font-style: italic; }
+.md .highlight .k, .md .highlight .kd, .md .highlight .kn, .md .highlight .kr, .md .highlight .kt, .md .highlight .ow { color: #ec7ab0; }
+.md .highlight .s, .md .highlight .s1, .md .highlight .s2, .md .highlight .sb, .md .highlight .sx, .md .highlight .se { color: #7fdccf; }
+.md .highlight .m, .md .highlight .mi, .md .highlight .mf, .md .highlight .mh { color: #e8b86d; }
+.md .highlight .nb, .md .highlight .nf, .md .highlight .nc, .md .highlight .nt { color: #9cc3ff; }
+.md .highlight .na, .md .highlight .nv, .md .highlight .vg, .md .highlight .vi { color: #f0e6cf; }
+.md .highlight .err { color: inherit; background: none; }
+
+/* Tables scroll sideways on small screens instead of breaking the page */
+.md table { display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 15px; }
+.md th, .md td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; vertical-align: top; }
+.md th { background: #121214; color: var(--ink); font-family: var(--display); font-weight: 700; font-size: 13px; text-transform: uppercase; letter-spacing: 0.03em; }
+.md tr:nth-child(even) td { background: #080809; }
+
+@media (max-width: 760px) {
+  .post { padding: 24px 0 56px; }
+  .md { font-size: 16px; }
+}

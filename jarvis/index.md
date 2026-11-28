@@ -1,7 +1,4 @@
----
-title: "How I Rooted HTB Jarvis: SQLi, Command Injection, and Everything I Got Wrong Along the Way"
-category: "Linux"
----
+# How I Rooted HTB Jarvis: SQLi, Command Injection, and Everything I Got Wrong Along the Way
 
 > A step-by-step walkthrough of HTB Jarvis — from a numeric SQL injection parameter to root through manual enumeration, filter bypass, and a misconfigured SUID binary.
 

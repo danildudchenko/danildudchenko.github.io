@@ -1,10 +1,12 @@
 ---
-layout: writeup
-category: "Web"
+layout: default
 title: "SQL UNION Attacks - PortSwigger Labs Walkthrough"
 date: 2026-06-30
 categories: [web, sql-injection]
 ---
+
+# SQL UNION Attacks - PortSwigger Labs Walkthrough
+
 
 SQL injection is one of the oldest web vulnerabilities out there, but it still shows up everywhere.
 This post covers UNION-based SQL injection - what it is, how to approach it, and the payloads
@@ -23,15 +25,18 @@ Take a product search page. The backend query might look like this:
 
 ```sql
 SELECT name, description FROM products WHERE category = 'Electronics'
+```
 
 If the category parameter is injectable, we can append our own query and pull data from a
 completely different table. The app thinks it is returning product names - it is actually
 returning usernames and passwords:
 
+```sql
 SELECT name, description FROM products WHERE category = 'Electronics'
 UNION SELECT username, password FROM users--'
+```
 
-Step 1 - Determine the number of columns
+## Step 1 - Determine the number of columns
 
 Before anything works, our injected query must return the same number of columns as the original
 query. This is a hard requirement - if the column count does not match, the database throws an
@@ -40,7 +45,9 @@ error and nothing comes back.
 The cleanest way to figure this out is the NULL method. We keep adding NULLs until the page
 stops throwing an error:
 
+```sql
 ' UNION SELECT NULL,NULL,NULL--
+```
 
 NULL works for any data type so it avoids type mismatch errors. We just increment the count
 until it lands. When the page loads normally, that is our column count.
@@ -50,9 +57,9 @@ one. Both work, NULL is just more reliable.
 
 One thing to keep in mind for Oracle databases - every SELECT must have a FROM clause. Oracle has
 a built-in dummy table called dual for exactly this purpose, so the payload becomes
-' UNION SELECT NULL FROM DUAL--.
+`' UNION SELECT NULL FROM DUAL--`.
 
-Step 2 - Find columns that accept string data
+## Step 2 - Find columns that accept string data
 
 Knowing the column count is not enough. We also need to know which of those columns can hold
 string data, because that is what we want to extract - usernames, passwords, version info, etc.
@@ -60,25 +67,31 @@ Trying to put a string into a numeric column causes a type error.
 
 We test this by replacing one NULL at a time with a string value and watching what happens:
 
+```sql
 ' UNION SELECT NULL,'test',NULL--
+```
 
 If the page loads normally and we see our test string somewhere in the response, that column
 accepts strings and we can use it to pull real data out.
 
-Step 3 - Extract data
+## Step 3 - Extract data
 
 Once we know the column count and which columns accept strings, we can pull actual data:
 
+```sql
 ' UNION SELECT username, password FROM users--
+```
 
 Sometimes we only have one usable string column but want to retrieve multiple values. We can
 concatenate them into a single string using the || operator with a separator in between:
 
+```sql
 ' UNION SELECT null, username || '~' || password FROM users--
+```
 
 The ~ just acts as a delimiter so we can split the values apart after.
 
-Database enumeration
+## Database enumeration
 
 Before going straight for the end goal - whether that is RCE, privilege escalation, or something
 else - it is worth mapping out the database first. Databases often hold credentials for other
@@ -98,7 +111,7 @@ password_wmcvuo - PortSwigger randomizes these so you cannot just guess them. Th
 of the enumeration step, you always have to discover the actual names before you can extract
 anything.
 
-Key takeaways
+## Key takeaways
 
 - UNION attacks only work when results are reflected in the response
 - Column count and data types must match the original query exactly

@@ -1,46 +1,110 @@
----
-layout: default
----
-<section class="hero">
-  <div class="wrap">
-    <p class="hero-kicker">OSCP+ · Web &amp; Active Directory Pentesting</p>
-    <h1 class="hero-title">Offensive Security Writeups</h1>
-    <p class="hero-sub">
-      Hands-on penetration testing writeups and methodology notes — full attack chains
-      from initial foothold to Domain Admin, plus the tooling and tradecraft behind them.
-    </p>
-    <div class="hero-actions">
-      <a class="btn btn-primary" href="#writeups">Browse writeups</a>
-      <a class="btn" href="#about">About me</a>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Danylo Dudchenko · Offensive Security Writeups</title>
+  <meta name="description" content="{{ page.description | strip_newlines }}">
+  <meta name="author" content="Danylo Dudchenko">
+  <meta property="og:title" content="Danylo Dudchenko · Offensive Security Writeups">
+  <meta property="og:description" content="{{ page.description | strip_newlines }}">
+  <meta property="og:type" content="website">
+  <meta name="color-scheme" content="dark">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-wrap">
+      <a class="brand" href="{{ '/' | relative_url }}">Danylo Dudchenko</a>
+      <nav class="nav">
+        <a href="#about">About</a>
+        <a href="#writeups">Writeups</a>
+        <a href="{{ '/assets/Danylo_Dudchenko_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">Resume</a>
+        <a href="https://github.com/danildudchenko" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/danylo-dudchenko-621b21397/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/dd_pwnd" target="_blank" rel="noopener">X</a>
+        <a class="btn btn-small" href="mailto:dd.cybersec@proton.me">Get in touch</a>
+      </nav>
     </div>
-  </div>
-</section>
+  </header>
 
-<section id="writeups" class="writeups">
-  <div class="wrap">
-    {% for cat in site.data.writeups %}
-      <div class="cat-block" id="{{ cat.slug }}">
-        <h2 class="cat-title"><span class="cat-hash">#</span> {{ cat.name }}</h2>
-        <div class="card-grid">
-          {% for item in cat.items %}
-            <a class="card" href="{{ item.url | relative_url }}">
-              <h3 class="card-title">{{ item.title }}</h3>
-              <p class="card-sum">{{ item.summary }}</p>
-              {% if item.tags %}
-                <div class="card-tags">
-                  {% for t in item.tags %}<span class="tag">{{ t }}</span>{% endfor %}
-                </div>
-              {% endif %}
-            </a>
-          {% endfor %}
+  <main>
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="wrap hero-wrap">
+        <p class="kicker">Penetration Tester · OSCP+ · BSCP</p>
+        <h1 class="glitch">
+          <span class="line" data-text="Offensive Security">Offensive Security</span>
+          <span class="line" data-text="Field Notes">Field Notes</span>
+          <i class="dash d1"></i><i class="dash d2"></i><i class="dash d3"></i><i class="dash d4"></i><i class="dash d5"></i><i class="dash d6"></i>
+        </h1>
+        <p class="lede">
+          Full attack chains from first foothold to Domain Admin and root, plus the
+          methodology and tooling notes I use on real engagements.
+        </p>
+        <a class="btn" href="#writeups">Read the writeups</a>
+        <ul class="facts">
+          <li><strong>10+</strong><span>machine writeups</span></li>
+          <li><strong>110+</strong><span>lab machines compromised</span></li>
+          <li><strong>234</strong><span>Web Security Academy labs</span></li>
+          <li><strong>OSCP+ · BSCP</strong><span>certifications</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="wrap">
+        <div class="group">
+          <div class="group-head"><h2>About</h2></div>
+          <div class="about-body">
+            {{ content }}
+          </div>
         </div>
       </div>
-    {% endfor %}
-  </div>
-</section>
+    </section>
 
-<section id="about" class="about">
-  <div class="wrap about-wrap">
-    {{ content }}
-  </div>
-</section>
+    <section id="writeups" class="index">
+      <div class="wrap">
+        {% for cat in site.data.writeups %}
+        <div class="group" id="{{ cat.slug }}">
+          <div class="group-head">
+            <h2>{{ cat.name }}</h2>
+            <span class="count">{{ cat.items | size }}</span>
+          </div>
+          <ul class="rows">
+            {% for item in cat.items %}
+            <li>
+              <a class="row" href="{{ item.url | relative_url }}"{% if item.url contains '://' %} target="_blank" rel="noopener"{% endif %}>
+                <span class="row-title">{{ item.title }}</span>
+                <span class="row-sum">{{ item.summary }}</span>
+                {% if item.tags %}
+                <span class="row-tags">{% for t in item.tags %}<span class="tag">{{ t }}</span>{% endfor %}</span>
+                {% endif %}
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-wrap">
+      <span>© {{ 'now' | date: "%Y" }} Danylo Dudchenko</span>
+      <span class="foot-links">
+        <a href="https://github.com/danildudchenko" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/danylo-dudchenko-621b21397/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://x.com/dd_pwnd" target="_blank" rel="noopener">X</a>
+        <a href="{{ '/assets/Danylo_Dudchenko_Resume.pdf' | relative_url }}" target="_blank" rel="noopener">Resume</a>
+        <a href="mailto:dd.cybersec@proton.me">Email</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

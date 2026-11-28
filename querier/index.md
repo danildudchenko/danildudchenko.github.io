@@ -1,7 +1,4 @@
----
-title: "How I Rooted HTB Querier: XLSM Macro Credential Leak, NTLM Hash Theft, and GPP Password Recovery"
-category: "Windows"
----
+# How I Rooted HTB Querier: XLSM Macro Credential Leak, NTLM Hash Theft, and GPP Password Recovery
 
 > A Windows machine compromise through cleartext credentials hidden in an Excel macro, NTLMv2 hash capture via MSSQL forced authentication, and cached Group Policy Preferences credentials revealing the Administrator password in plaintext.
 

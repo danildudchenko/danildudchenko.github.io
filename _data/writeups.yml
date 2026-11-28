@@ -1,4 +1,16 @@
 # Homepage writeup index. Add new entries here — the homepage renders them automatically.
+- name: Custom Tools
+  slug: tools
+  items:
+    - title: nxcprobe
+      url: https://github.com/danildudchenko/nxcprobe
+      summary: Multi-protocol credential validation across 10 protocols (SMB, SSH, RDP, WinRM, LDAP, MSSQL and more), built on NetExec and Impacket.
+      tags: [Python, NetExec, Impacket]
+    - title: tether
+      url: https://github.com/danildudchenko/tether
+      summary: Multi-agent bug bounty testing on a leash. Claude Code agents hunt while a proxy enforces scope and rate limits, and a human validates every finding.
+      tags: [Python, Claude Code, AI Agents]
+
 - name: Active Directory
   slug: active-directory
   items:
@@ -59,9 +71,21 @@
       summary: Where credentials hide on Windows hosts and how to pull them during an engagement.
       tags: [Post-Ex, Creds]
 
-- name: Web
-  slug: web
+- name: Injection
+  slug: injection
   items:
+    - title: Server-Side Template Injection (SSTI)
+      url: /web/ssti/
+      summary: Detect, identify the template engine, then exploit toward code execution. My payloads and workflow per engine.
+      tags: [SSTI, RCE, Template Engines]
+    - title: OS Command Injection
+      url: /web/command-injection/
+      summary: Separators, blind detection with time delays and out-of-band callbacks, and output redirection.
+      tags: [Command Injection, Blind, OOB]
+    - title: XML External Entity (XXE) Injection
+      url: /web/xxe/
+      summary: File read and SSRF through external entities, blind out-of-band exfiltration, and less obvious XML entry points.
+      tags: [XXE, OOB, File Read]
     - title: SQL UNION Attacks
       url: /web/sqli/union-attacks.html
       summary: UNION-based SQL injection — approach, column discovery, and data extraction.
@@ -70,3 +94,59 @@
       url: /web/sqli/BlindSQLi.html
       summary: Oracle fingerprinting and a conditional-error oracle driven with Burp Intruder.
       tags: [Blind SQLi, Oracle, Burp]
+
+- name: Authentication
+  slug: authentication
+  items:
+    - title: OAuth 2.0 Authentication
+      url: /web/oauth/
+      summary: Implicit flow bypass, forced profile linking without state, redirect_uri abuse to steal codes and tokens, and SSRF through client registration.
+      tags: [OAuth, OpenID, Account Takeover]
+    - title: JWT Attacks
+      url: /web/jwt/
+      summary: Unverified signatures, alg none, weak secrets, jwk and jku header injection, kid traversal, and algorithm confusion.
+      tags: [JWT, Auth Bypass, Signature]
+
+- name: Web
+  slug: web
+  items:
+    - title: Server-Side Request Forgery (SSRF)
+      url: /web/ssrf/
+      summary: My SSRF lab notes, from basic local and back-end SSRF to filter bypasses and blind out-of-band detection.
+      tags: [SSRF, Filter Bypass, OOB]
+    - title: Path Traversal
+      url: /web/path-traversal/
+      summary: Reading files outside the web root, and the encoding and filter bypasses that get past weak path validation.
+      tags: [Path Traversal, Filter Bypass, LFI]
+
+- name: Advanced Attacks
+  slug: advanced
+  items:
+    - title: HTTP Request Smuggling
+      url: /web/request-smuggling/
+      summary: CL.TE, TE.CL and TE.TE desync, how I confirm it with timing and differential responses, and what to do once the front end and back end disagree.
+      tags: [Request Smuggling, Desync, CL.TE]
+    - title: Web Cache Poisoning
+      url: /web/cache-poisoning/
+      summary: Finding unkeyed inputs, classic header vectors, cache-key manipulation, and chaining a poisoned response into wider impact.
+      tags: [Cache Poisoning, Unkeyed Inputs, Param Miner]
+    - title: Web Cache Deception
+      url: /web/cache-deception/
+      summary: Tricking the cache into storing another user's private response through path and delimiter mismatches between cache and origin.
+      tags: [Cache Deception, Path Confusion]
+    - title: Race Conditions
+      url: /web/race-conditions/
+      summary: The single-packet attack, limit overrun, rate-limit bypass, multi-endpoint and single-endpoint races, and partial-construction windows.
+      tags: [Race Conditions, Turbo Intruder, Single-Packet]
+
+- name: AI Red Teaming
+  slug: ai-red-teaming
+  items:
+    - title: Web LLM Attacks
+      url: /ai/web-llm-attacks/
+      summary: My technique notes for attacking LLM-backed apps, from mapping the model's tools to indirect prompt injection and insecure output handling.
+      tags: [Prompt Injection, Excessive Agency, OWASP LLM]
+    - title: Exploiting LLM APIs with Excessive Agency
+      url: /ai/llm-excessive-agency/
+      summary: Lab notes on getting a chat assistant to call a backend function, and what worked and failed when chaining it into command injection.
+      tags: [Excessive Agency, Command Injection, Lab]
